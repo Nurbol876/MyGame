@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dlgtl6ppdwkik"]
+
+[ext_resource type="Texture2D" uid="uid://xcsqotwkux46" path="res://brackeys_3d_game_assets/import_examples/chest_gold/chest_texture.png" id="1_xj6uq"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_xj6uq")
+metallic_texture_channel = 2
+emission = Color(0, 0, 0.07058824, 1)
+emission_energy_multiplier = 1.19

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://76ofvfimruo2"]
+
+[ext_resource type="PackedScene" uid="uid://phnksk8ani0i" path="res://brackeys_3d_game_assets/dungeon_assets/building/wall.glb" id="1_wykyb"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2ktk7"]
+points = PackedVector3Array(2, 4, 0.5, 2, 0, 0.5, 2, 4, -0.5, -2, 4, 0.5, 2, 0, -0.5, -2, 0, 0.5, -2, 4, -0.5, -2, 0, -0.5)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=856990226]
+
+[node name="wall2" parent="." unique_id=1065256543 instance=ExtResource("1_wykyb")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=728432446]
+shape = SubResource("ConvexPolygonShape3D_2ktk7")
+
+[editable path="wall2"]

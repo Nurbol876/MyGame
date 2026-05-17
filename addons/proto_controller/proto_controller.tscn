@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bs72ogkvdd7d6"]
+
+[ext_resource type="Script" uid="uid://ik3yl8b22ix6" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
+[ext_resource type="Script" uid="uid://c2suvfr5aeneo" path="res://scripts/head.gd" id="3_5hfox"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wr06p"]
+radius = 0.37451172
+height = 2.4589844
+
+[node name="ProtoController" type="CharacterBody3D" unique_id=113401040]
+script = ExtResource("1_ucva2")
+can_sprint = true
+can_freefly = true
+
+[node name="Head" type="Node3D" parent="." unique_id=236254199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+script = ExtResource("3_5hfox")
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=532312730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3129363, -0.28675938, 0.84095836)
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1217130594]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 3
+collide_with_areas = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=755263202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1711391, 1.277109)
+shape = SubResource("CapsuleShape3D_wr06p")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=412824133]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=1871031497]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 20
+
+[node name="InventoryList" type="HBoxContainer" parent="UI/MarginContainer" unique_id=270586602]
+layout_mode = 2

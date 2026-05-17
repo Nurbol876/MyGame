@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://wk7m24gwyv5m"]
+
+[ext_resource type="PackedScene" uid="uid://cojx6cy5qmhcw" path="res://scenes/ceil.tscn" id="1_ji6l1"]
+
+[node name="ceiling" type="Node3D" unique_id=954851254]
+
+[node name="StaticBody3D" parent="." unique_id=548727057 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72647476, 4.179455, -2)
+
+[node name="StaticBody3D2" parent="." unique_id=331548451 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1620038, 4.179455, -2)
+
+[node name="StaticBody3D21" parent="." unique_id=1087806637 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.076812, 4.179455, -2.0011606)
+
+[node name="StaticBody3D3" parent="." unique_id=452939896 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72647476, 4.179455, -2)
+
+[node name="StaticBody3D4" parent="." unique_id=1155252267 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.650069, 4.179455, -2)
+
+[node name="StaticBody3D5" parent="." unique_id=1840817348 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1620038, 4.179455, -5.9840603)
+
+[node name="StaticBody3D20" parent="." unique_id=1134089266 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.147505, 4.179455, -5.9840603)
+
+[node name="StaticBody3D6" parent="." unique_id=1872119454 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72647476, 4.179455, -5.9840603)
+
+[node name="StaticBody3D7" parent="." unique_id=741546855 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.650069, 4.179455, -5.9840603)
+
+[node name="StaticBody3D8" parent="." unique_id=1999138507 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1620038, 4.179455, -9.564095)
+
+[node name="StaticBody3D22" parent="." unique_id=450359837 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1394253, 4.179455, -9.564095)
+
+[node name="StaticBody3D9" parent="." unique_id=1203208887 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72647476, 4.179455, -9.564095)
+
+[node name="StaticBody3D10" parent="." unique_id=958017628 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.650069, 4.179455, -9.564095)
+
+[node name="StaticBody3D11" parent="." unique_id=24227306 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.37179, 4.179455, -9.564095)
+
+[node name="StaticBody3D12" parent="." unique_id=1622099954 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.260268, 4.179455, -9.564095)
+
+[node name="StaticBody3D13" parent="." unique_id=842292386 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.183863, 4.179455, -9.564095)
+
+[node name="StaticBody3D14" parent="." unique_id=2033216122 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.37179, 4.179455, -5.6104684)
+
+[node name="StaticBody3D15" parent="." unique_id=1844052270 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.260268, 4.179455, -5.6104684)
+
+[node name="StaticBody3D16" parent="." unique_id=1234374928 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.183863, 4.179455, -5.6104684)
+
+[node name="StaticBody3D17" parent="." unique_id=1815065891 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.37179, 4.179455, -1.9891108)
+
+[node name="StaticBody3D18" parent="." unique_id=354959674 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.260268, 4.179455, -1.9891108)
+
+[node name="StaticBody3D19" parent="." unique_id=51772024 instance=ExtResource("1_ji6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.183863, 4.179455, -1.9891108)
