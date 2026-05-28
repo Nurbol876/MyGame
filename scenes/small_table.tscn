@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c7bl1nf3p3q7q"]
+
+[ext_resource type="PackedScene" uid="uid://d6gltk1fdpq2" path="res://brackeys_3d_game_assets/dungeon_assets/props/table_small.glb" id="1_mrttj"]
+[ext_resource type="Script" uid="uid://djddmhwt501gt" path="res://scripts/item.gd" id="1_y5khg"]
+[ext_resource type="Texture2D" uid="uid://mm7gphpp3cc0" path="res://assets/table.png" id="2_rc1r7"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_y5khg"]
+points = PackedVector3Array(0.4741224, 1, 0.47474068, 0.4741224, 0.97494125, 0.49970156, 0.49908322, 0.97494125, 0.47474068, 0.4741224, 1, -0.47523972, -0.47585818, 1, 0.47474068, 0.4741224, 0.7999217, 0.49979943, -0.47585818, 0.97494125, 0.49970156, 0.49908322, 0.97494125, -0.47523972, 0.44916153, 0, 0.4372505, 0.4741224, 0.97494125, -0.50020057, -0.47585818, 1, -0.47523972, -0.500819, 0.97494125, 0.47474068, 0.2741419, 0.7999217, 0.49970156, -0.43836796, 0, 0.44977987, 0.43663216, 0, 0.44977987, -0.47585818, 0.7999217, 0.4913813, 0.44916153, 0, -0.4377495, 0.4741224, 0.7999217, -0.4918803, -0.22585815, 0.7999217, -0.50020057, -0.47585818, 0.97494125, -0.50020057, -0.500819, 0.97494125, -0.47523972, -0.45089734, 0, 0.4372505, 0.43663216, 0, -0.45027888, -0.47585818, 0.7999217, -0.50020057, -0.45089734, 0, -0.4377495, -0.43836796, 0, -0.45027888)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rc1r7"]
+size = Vector3(1.2352295, 1.033081, 1.298584)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=1352641933]
+script = ExtResource("1_y5khg")
+item_name = "Small table"
+item_icon = ExtResource("2_rc1r7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=977129864]
+shape = SubResource("ConvexPolygonShape3D_y5khg")
+
+[node name="table_small2" parent="." unique_id=1976752296 instance=ExtResource("1_mrttj")]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=557673627]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1434857549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06488037, 0.54214406, -0.005493164)
+shape = SubResource("BoxShape3D_rc1r7")
+
+[editable path="table_small2"]

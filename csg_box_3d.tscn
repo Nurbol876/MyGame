@@ -3,11 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_bhx6w"]
 [ext_resource type="PackedScene" uid="uid://76ofvfimruo2" path="res://scenes/wall.tscn" id="2_hphl3"]
 [ext_resource type="PackedScene" uid="uid://dufvc5hm2fuef" path="res://scenes/wall_corner.tscn" id="3_40f1b"]
+[ext_resource type="Texture2D" uid="uid://cvphum5bw2ypw" path="res://assets/texture_of_road_for_game_202605181319.jpeg" id="5_e38of"]
 [ext_resource type="Script" uid="uid://dti0fjbqargfk" path="res://addons/zylann.hterrain/hterrain.gd" id="5_t7y16"]
 [ext_resource type="Resource" uid="uid://c2aeai5dqw3j4" path="res://bekzhich/data.hterrain" id="6_hye88"]
 [ext_resource type="Script" uid="uid://gqq05e6eliwb" path="res://addons/zylann.hterrain/hterrain_texture_set.gd" id="7_4yx5b"]
 [ext_resource type="PackedScene" uid="uid://c823l5p0ms6fo" path="res://scenes/plate.tscn" id="8_4yx5b"]
 [ext_resource type="PackedScene" uid="uid://bvmjynqqngvql" path="res://scenes/keys.tscn" id="8_hye88"]
+[ext_resource type="PackedScene" uid="uid://c7bl1nf3p3q7q" path="res://scenes/small_table.tscn" id="10_wdpmp"]
+[ext_resource type="PackedScene" uid="uid://crita22ipahr4" path="res://scenes/flashlight.tscn" id="11_e38of"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t7y16"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -23,24 +26,12 @@ tonemap_mode = 2
 glow_enabled = true
 fog_enabled = true
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wdpmp"]
-load_path = "res://.godot/imported/rock023_alb_ht.png-9c06b8a5f11d940d1c46d8928f6d6a5c.bptc.ctex"
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8iv3v"]
+albedo_texture = ExtResource("5_e38of")
+albedo_texture_force_srgb = true
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e38of"]
-load_path = "res://.godot/imported/rock023_nrm_rgh.png-dd524905a15817dac8149681cddc8975.bptc.ctex"
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ahs6"]
-albedo_color = Color(0.501406, 0.501407, 0.501406, 1)
-albedo_texture = SubResource("CompressedTexture2D_wdpmp")
-roughness = 0.95
-roughness_texture = SubResource("CompressedTexture2D_e38of")
-roughness_texture_channel = 3
-normal_enabled = true
-normal_texture = SubResource("CompressedTexture2D_e38of")
-uv1_scale = Vector3(0.4, 0.4, 0.4)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 5
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wdpmp"]
+albedo_texture = ExtResource("5_e38of")
 
 [sub_resource type="Resource" id="Resource_8iv3v"]
 script = ExtResource("7_4yx5b")
@@ -48,10 +39,6 @@ mode = 0
 textures = [[], []]
 
 [node name="Node3D" type="Node3D" unique_id=1716790950]
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=988058664]
-transform = Transform3D(0.19688934, -0.38846207, -0.9001843, 0.6437422, -0.6412922, 0.41754085, -0.73947996, -0.66169596, 0.123805866, 0, 194.55019, 0)
-shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1286355424]
 environment = SubResource("Environment_4yx5b")
@@ -65,9 +52,6 @@ size = Vector3(30.582031, 0.17486572, 23.291016)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.91966, 56.747807, -142.15012)
 use_collision = true
 size = Vector3(30.582031, 0.17486572, 23.291016)
-
-[node name="ProtoController" parent="." unique_id=2012441439 instance=ExtResource("1_bhx6w")]
-transform = Transform3D(-0.99994516, 0, -0.0104717165, 0, 1, 0, 0.0104717165, 0, -0.99994516, 466.80005, 55.043037, -321.30325)
 
 [node name="buildings" type="Node3D" parent="." unique_id=165991769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.17401, 100.920746, 0)
@@ -159,27 +143,54 @@ transform = Transform3D(-0.99989104, 0, -0.014764905, 0, 1, 0, 0.014764905, 0, -
 [node name="road" type="Node3D" parent="." unique_id=156560017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 429.1133, 2.488472, -269.20972)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="road" unique_id=1561216626]
-transform = Transform3D(0.52738595, 0, 0.8496258, 0, 1, 0, -0.8496258, 0, 0.52738595, 40.256622, 24.316813, -53.713623)
+[node name="CSGBox3D3" type="CSGBox3D" parent="road" unique_id=1551804779]
+transform = Transform3D(0.5536823, 0, 0.83272797, 0, 1, 0, -0.83272797, 0, 0.5536823, 23.592896, 24.316814, -21.11676)
 use_collision = true
 size = Vector3(20.3396, 1, 14.18811)
-material = SubResource("StandardMaterial3D_2ahs6")
+material = SubResource("StandardMaterial3D_8iv3v")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="road" unique_id=406733598]
-transform = Transform3D(0.38423088, 0, 0.92323697, 0, 1, 0, -0.92323697, 0, 0.38423088, 32.025787, 24.316813, -37.68045)
+[node name="CSGBox3D6" type="CSGBox3D" parent="road" unique_id=1703690468]
+transform = Transform3D(0.675989, 0, 0.73691165, 0, 1, 0, -0.73691165, 0, 0.675989, 12.890381, 24.319, -7.7363586)
 use_collision = true
 size = Vector3(20.3396, 1, 14.18811)
-material = SubResource("StandardMaterial3D_2ahs6")
+material = SubResource("StandardMaterial3D_8iv3v")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1079149389]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.31073, 34.669785, -311.73093)
+[node name="CSGBox3D10" type="CSGBox3D" parent="road" unique_id=2052599980]
+transform = Transform3D(0.675989, 0, 0.73691165, 0, 1, 0, -0.73691165, 0, 0.675989, 12.890381, 24.319, -7.7363586)
+use_collision = true
+size = Vector3(20.3396, 1, 14.18811)
+material = SubResource("StandardMaterial3D_8iv3v")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=549063680]
-transform = Transform3D(-0.05979594, 0.88453215, -0.46263084, -0.4796743, 0.3809817, 0.7904211, 0.8754068, 0.26917607, 0.4015062, 451.64728, 41.78733, -302.63443)
-light_energy = 16.0
-spot_range = 22.017
-spot_attenuation = 0.57
-spot_angle = 17.85
+[node name="CSGBox3D7" type="CSGBox3D" parent="road" unique_id=117165878]
+transform = Transform3D(0.8806261, 0, 0.47381166, 0, 1, 0, -0.47381166, 0, 0.8806261, -25.123413, 24.309, 16.198761)
+use_collision = true
+size = Vector3(74.96698, 1, 14.18811)
+material = SubResource("StandardMaterial3D_8iv3v")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="road" unique_id=596732330]
+transform = Transform3D(0.7372417, 0, 0.6756287, 0, 1, 0, -0.6756287, 0, 0.7372417, -83.734924, 24.299, 57.378937)
+use_collision = true
+size = Vector3(74.96698, 1, 14.18811)
+material = SubResource("StandardMaterial3D_8iv3v")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="road" unique_id=788658425]
+transform = Transform3D(0.8265807, 0.298696, 0.47701687, -0.37087843, 0.92657846, 0.062462494, -0.42333627, -0.22854556, 0.87667173, -125.29584, 31.046707, 89.39404)
+use_collision = true
+size = Vector3(37.140594, 1, 14.18811)
+material = SubResource("StandardMaterial3D_8iv3v")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="road" unique_id=43040791]
+transform = Transform3D(0.47381166, 0, 0.8806262, 0, 1, 0, -0.8806262, 0, 0.47381166, 33.378845, 24.316814, -37.539856)
+use_collision = true
+size = Vector3(20.3396, 1, 14.18811)
+material = SubResource("StandardMaterial3D_8iv3v")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="road" unique_id=293323013]
+transform = Transform3D(0.47381166, 0, 0.8806262, 0, 1, 0, -0.8806262, 0, 0.47381166, 42.235687, 24.316814, -53.97995)
+material_override = SubResource("StandardMaterial3D_wdpmp")
+use_collision = true
+size = Vector3(20.3396, 1, 14.18811)
+material = SubResource("StandardMaterial3D_8iv3v")
 
 [node name="RigidBody3D" parent="." unique_id=874500976 instance=ExtResource("8_4yx5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 459.44238, 27.305285, -309.1006)
@@ -209,3 +220,37 @@ metadata/_custom_type_script = "uid://dti0fjbqargfk"
 
 [node name="RigidBody3D2" parent="." unique_id=69717993 instance=ExtResource("8_hye88")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 462.5064, 27.325157, -306.2931)
+
+[node name="Light" type="Node3D" parent="." unique_id=979162893]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Light" unique_id=549063680]
+transform = Transform3D(-0.05979594, 0.88453215, -0.46263084, -0.4796743, 0.3809817, 0.7904211, 0.8754068, 0.26917607, 0.4015062, 451.64728, 41.78733, -302.63443)
+light_energy = 16.0
+spot_range = 22.017
+spot_attenuation = 0.57
+spot_angle = 26.76
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=1522977779]
+transform = Transform3D(-0.9137441, 0.018947387, -0.40584818, -0.36858377, 0.38159832, 0.8476608, 0.17093192, 0.924134, -0.3416995, 444.326, 41.78733, -298.16364)
+light_energy = 16.0
+spot_range = 23.907
+spot_attenuation = 0.57
+spot_angle = 20.6
+
+[node name="RigidBody3D3" parent="." unique_id=1352641933 instance=ExtResource("10_wdpmp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 474.031, 27.305286, -326.67548)
+
+[node name="RigidBody3D4" parent="." unique_id=546911315 instance=ExtResource("10_wdpmp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 472.41092, 27.305286, -319.05798)
+
+[node name="RigidBody3D5" parent="." unique_id=444921542 instance=ExtResource("8_4yx5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 472.57562, 28.305286, -319.10992)
+
+[node name="RigidBody3D6" parent="." unique_id=613313002 instance=ExtResource("8_hye88")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 469.60345, 27.325161, -321.70575)
+
+[node name="RigidBody3D7" parent="." unique_id=1509245654 instance=ExtResource("11_e38of")]
+transform = Transform3D(0.186, 0, 0, 0, 0.2, 0, 0, 0, 0.186, 452.44534, 28.021679, -291.61523)
+
+[node name="ProtoController" parent="." unique_id=113401040 instance=ExtResource("1_bhx6w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 456.50986, 41.61525, -316.7096)

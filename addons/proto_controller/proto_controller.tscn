@@ -10,7 +10,6 @@ height = 2.4589844
 [node name="ProtoController" type="CharacterBody3D" unique_id=113401040]
 script = ExtResource("1_ucva2")
 can_sprint = true
-can_freefly = true
 
 [node name="Head" type="Node3D" parent="." unique_id=236254199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
@@ -24,11 +23,33 @@ target_position = Vector3(0, 0, -2.5)
 collision_mask = 3
 collide_with_areas = true
 
+[node name="Hand" type="Node3D" parent="Head/Camera3D" unique_id=357319656]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Head/Camera3D" unique_id=1623635893]
+transform = Transform3D(0.90151083, 0.42618352, -0.07513905, -0.39338484, 0.8794051, 0.26813275, 0.1803514, -0.212166, 0.9604473, 1.0238509, 0, 0)
+visible = false
+light_energy = 16.0
+spot_range = 215.268
+spot_attenuation = 0.57
+spot_angle = 26.76
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=755263202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1711391, 1.277109)
 shape = SubResource("CapsuleShape3D_wr06p")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=412824133]
+
+[node name="WarningLabel" type="Label" parent="UI" unique_id=429017656]
+visible = false
+custom_minimum_size = Vector2(21, 23)
+offset_left = 416.0
+offset_top = 460.0
+offset_right = 797.0
+offset_bottom = 505.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Нет места в инвентаре!"
+horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=1871031497]
 anchors_preset = 7

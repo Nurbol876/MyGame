@@ -2,17 +2,20 @@ extends Node3D
 
 # Ссылки на узлы
 @onready var raycast: RayCast3D = $Camera3D/RayCast3D
+@onready var flash: SpotLight3D = $Camera3D/SpotLight3D
 @onready var inventory_list: HBoxContainer = $"../UI/MarginContainer/InventoryList"
+@onready var warning_label: Label = $"../UI/WarningLabel" # Ссылка на нашу красную надпись
 
-const MAX_SLOTS: int = 5 # Количество слотов инвентаря
+const MAX_SLOTS: int = 5 
+
+# Переменная для хранения ссылки на активный таймер (чтобы они не накладывались друг на друга)
+var warning_timer: SceneTreeTimer = null
 
 func _ready() -> void:
-	# Генерируем пустые ячейки при старте
 	for i in range(MAX_SLOTS):
 		create_empty_slot()
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Проверка нажатия клавиши взаимодействия (E)
 	if event.is_action_pressed("interact"):
 		try_interact()
 
@@ -21,13 +24,28 @@ func try_interact() -> void:
 		var collider = raycast.get_collider()
 		var item = collider.get_parent()
 		
-		# Если это наш интерактивный предмет
 		if item is Interactable:
-			# 1. Отправляем картинку в нижний инвентарь
-			add_item_to_ui(item.item_icon)
-			
-			# 2. Удаляем 3D-объект с уровня
-			item.interact()
+			# Пытаемся добавить в UI. Если функция вернула true — предмет удаляется
+			if add_item_to_ui(item.item_icon):
+				item.interact()
+				if item.item_name == "Flash":
+					flash.visible = true
+				else: flash.visible = false
+			else:
+				# Если вернула false (инвентарь полон) — показываем красную надпись
+				show_warning("Нет места в инвентаре!")
+
+# Функция для вывода предупреждения
+func show_warning(text: String) -> void:
+	warning_label.text = text
+	warning_label.visible = true # Показываем надпись
+	
+	# Создаем таймер внутри кода на 2 секунды
+	# (Используем метод, который автоматически уничтожает таймер после завершения)
+	await get_tree().create_timer(2.0).timeout
+	
+	# Спустя 2 секунды прячем надпись обратно
+	warning_label.visible = false
 
 # ==========================================
 # ЛОГИКА UI (ИНВЕНТАРЬ)
@@ -36,7 +54,6 @@ func create_empty_slot() -> void:
 	var slot_panel = PanelContainer.new()
 	slot_panel.custom_minimum_size = Vector2(64, 64)
 	
-	# Настройка дизайна ячейки
 	var style = StyleBoxFlat.new()
 	style.bg_color = Color(0.0, 0.0, 0.0, 0.6)
 	style.border_width_left = 2
@@ -46,7 +63,6 @@ func create_empty_slot() -> void:
 	style.border_color = Color(0.8, 0.8, 0.8, 0.7)
 	slot_panel.add_theme_stylebox_override("panel", style)
 	
-	# Создаем контейнер для иконки
 	var icon_rect = TextureRect.new()
 	icon_rect.name = "Icon"
 	icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -55,17 +71,18 @@ func create_empty_slot() -> void:
 	slot_panel.add_child(icon_rect)
 	inventory_list.add_child(slot_panel)
 
-func add_item_to_ui(icon: Texture2D) -> void:
+# Изменили функцию: теперь она возвращает bool (true/false)
+func add_item_to_ui(icon: Texture2D) -> bool:
 	if icon == null:
 		print("У предмета нет 2D-иконки в настройках!")
-		return
+		return false
 		
-	# Заполняем первую свободную ячейку
 	for slot_panel in inventory_list.get_children():
 		var icon_rect: TextureRect = slot_panel.get_node("Icon")
 		
 		if icon_rect.texture == null:
 			icon_rect.texture = icon
-			return
+			return true # Предмет успешно добавлен, возвращаем true
 			
 	print("Инвентарь полон!")
+	return false # Свободных мест нет, возвращаем false
